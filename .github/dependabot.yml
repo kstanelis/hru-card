@@ -16,6 +16,11 @@ updates:
       # `npm audit` (GHSA-g3hv-75wg-m249). Revisit once it moves to minimatch 11.
       - dependency-name: eslint
         update-types: ['version-update:semver-major']
+      # TypeScript majors are upgraded by hand, not by the grouped bump: typescript-eslint
+      # 8.x peers on typescript <6.1.0, so 7.x breaks `npm ci` (ERESOLVE), and 6.x/7.x are
+      # unverified with @rollup/plugin-typescript, lit-analyzer and ts-lit-plugin.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       dev-dependencies:
         dependency-type: development
